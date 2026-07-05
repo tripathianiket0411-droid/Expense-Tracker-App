@@ -15,19 +15,26 @@ loginForm.addEventListener("submit", (e) => {
 
     let UserFound = users.find(function (user) {
 
+
+
         return (
             user.username === username.value.trim() &&
             user.password === password.value.trim()
         );
-    });
 
+        console.log("user foundf");
+    });
     if (UserFound) {
+
+        localStorage.setItem("loggedInUser", UserFound.username);
+
+        console.log("Saved:", localStorage.getItem("loggedInUser"));
+
         window.location.href = "Dashboard.html";
 
     } else {
         window.location.href = "register.html";
-        alert("user not found please register")
-
+        alert("user not found please register");
     }
 
 

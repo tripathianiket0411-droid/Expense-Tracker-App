@@ -342,12 +342,14 @@ let userName = document.querySelector("#userName");
 
 
 function updateName() {
-    let name = localStorage.getItem("name");
+
+    let name = localStorage.getItem("name") ||
+        localStorage.getItem("loggedInUser");
+
     if (userName && name) {
         userName.textContent = name;
     }
 }
-
 
 updateName();
 
@@ -360,11 +362,11 @@ let logoutBtn = document.querySelector("#logoutBtn");
 if (logoutBtn) {
     logoutBtn.addEventListener("click", () => {
 
-        localStorage.removeItem("name");
+        localStorage.removeItem("loggedInUser");
         localStorage.removeItem("currency");
         localStorage.removeItem("theme");
 
-        // 🔥 CHANGE THIS LINE
+
         window.location.href = "register.html";
 
     });

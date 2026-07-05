@@ -2,7 +2,6 @@ let fullName = document.querySelector("#fullName");
 let currency = document.querySelector("#currency");
 let saveBtn = document.querySelector(".save-btn");
 
-// LOAD
 window.addEventListener("DOMContentLoaded", () => {
     let name = localStorage.getItem("name");
     let curr = localStorage.getItem("currency");
@@ -11,7 +10,7 @@ window.addEventListener("DOMContentLoaded", () => {
     if (curr) currency.value = curr;
 });
 
-// SAVE
+
 saveBtn.addEventListener("click", () => {
 
     localStorage.setItem("name", fullName.value);
@@ -19,6 +18,8 @@ saveBtn.addEventListener("click", () => {
 
     alert("Saved Successfully ✅");
 
-    // dashboard update trigger
+
     window.dispatchEvent(new Event("profileUpdated"));
+
+    window.location.href = "Dashboard.html";
 });
